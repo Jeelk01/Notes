@@ -1,0 +1,89 @@
+---------------------------------------- Data Models ----------------------------------------
+
+MongoDB provided two primary data modeling approaches
+
+1. Embedded Data model - Denormalization
+2. Referenced Data model - Normalization
+
+----------------------------------------------------------------------------------------------------
+1. Embedded Data model
+----------------------------------------------------------------------------------------------------
+Stores related data inside a single document instead of separate collections.
+Faster Read operations and self contained data
+
+maximum 100 levels of nesting
+
+## Storing orders inside a user Document
+{
+   "_id": 1,
+   "name": "Alice",
+   "email": "alice@example.com",
+   "orders": [
+      { "order_id": 101, "product": "Laptop", "price": 1200 },
+      { "order_id": 102, "product": "Phone", "price": 800 }
+   ]
+}
+
+____________
+Advantages
+------------
+Fast Read Queries - No joins
+Best performance for small or medium sized datasets.
+
+------------
+Disadvantage
+____________
+Duplication of data
+Harder to update if multiple documents needs to change.
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+2. Referenced Data Model
+----------------------------------------------------------------------------------------------------
+Stores data in separate collection with References.
+avoid duplications and handle large datasets.
+
+## user Collection
+{
+   "_id": ObjectId("507f1f77bcf86cd799439011"),
+   "name": "Alice",
+   "email": "alice@example.com",
+   "orders": [ObjectId("507f1f77bcf86cd799439022"), ObjectId("507f1f77bcf86cd799439033")]
+}
+
+## Order Collection
+{
+   "_id": ObjectId("507f1f77bcf86cd799439022"),
+   "order_id": 101,
+   "product": "Laptop",
+   "price": 1200
+}
+
+____________
+Advantages
+------------
+Reduces Data Duplication
+Easier to update and maintain
+
+------------
+Disadvantage
+____________
+Duplication of data
+Slower read queries ( Requires multiple queries to fetch related data )
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+3. Hybrid Data model
+
+Combining embedding & referencing based on query requirements.
+optimizing performance and flexibility also.
+
+## Embed common data, reference large or frequently updated data.
+{
+   "_id": 1,
+   "name": "Alice",
+   "email": "alice@example.com",
+   "last_order": { "order_id": 102, "product": "Phone", "price": 800 },
+   "order_history": [ObjectId("507f1f77bcf86cd799439022"), ObjectId("507f1f77bcf86cd799439033")]
+}
+----------------------------------------------------------------------------------------------------

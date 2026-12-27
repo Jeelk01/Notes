@@ -1,0 +1,21 @@
+ --------------------------------- MongoDB --------------------------------- 
+
+ MongoDB is a NoSQL database
+ Stores data in document-oriented format 
+ uses JSON like BSON ( Binary JSON ) document to store data, making it flexible, scalable and high performing for modern applications.
+
+
+
+--------------------------------------------------------------------------------
+When to use MongoDB...?
+--------------------------------------------------------------------------------
+MongoDB is ideal for use cases that require flexibility, scalability, and high-speed data processing.
+
+1. Handling Large volume of Data
+- Large amount of data requires extensive read and write operation --> MongoDB is best for high speed performance.
+- By replication and sharding  -> distribute the data across multiple servers.
+
+2. Flexible Schema
+- If your application requires a flexible data model that allows for changes in the data structure over time.
+
+3. Rapid Application Development

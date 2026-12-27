@@ -1,0 +1,89 @@
+** Schema **
+
+== -- == -- == -- == -- == -- == -- == -- == == -- == -- == -- == -- == -- == -- == -- == 
+** Schema types **
+== -- == -- == -- == -- == -- == -- == -- == == -- == -- == -- == -- == -- == -- == -- == 
+
+* String *
+---------------------------------------- 
+- Text values
+- email, username, names
+
+name: String
+name: { type: String }
+
+* Number *
+---------------------------------------- 
+- Numeric values
+- age, price, rating
+
+age: Number
+age: { type: Number }
+
+* Boolean *
+---------------------------------------- 
+- true/ false values
+- status flag ...
+
+isActive: Boolean
+isActive: { type: Boolean }
+
+* Date *
+---------------------------------------- 
+- dates and timeStamps
+
+createdAt: Date
+createdAt: { type: Date }
+
+* Buffer *
+---------------------------------------- 
+- binary Data
+- images
+
+data: Buffer
+data: { type: Buffer }
+
+
+* ObjectId *
+---------------------------------------- 
+- Referencing other documents ( Relationships )
+
+userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+
+* Array *
+---------------------------------------- 
+- List of values
+- tags, roles, categories
+
+name: [String] // data type could be different also
+
+* Decimal128 *
+---------------------------------------- 
+- High Precision decimals
+- financial Data
+
+price: mongoose.Decimal128
+
+* Map *
+---------------------------------------- 
+- key - value pair with dynamic keys
+
+meta: { type: Map, of: String }
+
+* Mixed *
+---------------------------------------- 
+- Flexible Schema: Store any type of value
+
+anyField: mongoose.Schema.Types.Mixed
+
+* UUID *
+---------------------------------------- 
+- For storing UUIDs (specialized identifier format)
+
+uuid: { type: mongoose.Schema.Types.UUID }
+
+* BigInt *
+---------------------------------------- 
+- Large integers beyond JS Number range
+
+bigNumber: mongoose.Schema.Types.BigInt

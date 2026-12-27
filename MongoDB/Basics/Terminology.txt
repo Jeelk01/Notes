@@ -1,0 +1,25 @@
+** MongoDB **
+----------------------------------------------------------------------------------------------------
+-- Terminology --
+----------------------------------------------------------------------------------------------------
+** Database **
+A container for collections.
+Multiple database can exist on a single MongoDB server.
+----------------------------------------------------------------------------------------------------
+** Collection **
+A collection is a group of document. -- similar to table in SQL
+Collection do not required fixed schema.
+----------------------------------------------------------------------------------------------------
+** Document **
+A document is basic unit of data storage in MongoDB
+Stored in BSON format -- similar to row or record in SQL.
+----------------------------------------------------------------------------------------------------
+** Field **
+A Field of key-value pair inside a document. similar to column in SQL
+----------------------------------------------------------------------------------------------------
+** _id ** ( Primary Key )
+Each document must have a unique _id field, which act as a primary key.
+MongoDB automatically generate ObjectId if not provided.
+----------------------------------------------------------------------------------------------------
+** Index **
+Indexes speed up query performance by allowing fast Lookups.

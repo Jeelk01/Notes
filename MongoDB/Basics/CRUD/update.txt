@@ -1,0 +1,163 @@
+----------------------------------------------------------------------------------------------------
+* UPDATE *
+----------------------------------------------------------------------------------------------------
+
+- update the existing documents
+
+----------------------
+** Basic Operations **
+----------------------
+=======================================
+*** Update A single Document ***
+- - - - - - - - - - - - - - - - - - - - 
+updateOne()
+- update the first match
+
+* Syntax *
+db.collection.updateOne(
+  <filter>,
+  <update>,
+  <options>
+)
+
+
+eg.. change the status of one user
+db.users.updateOne(
+  { email: "john@example.com" },
+  { $set: { isActive: false } }
+)
+
+
+--- Options ---
+
+Upsert : create is not exists : Boolean
+db.users.updateOne(
+  { email: "newuser@example.com" },
+  { $set: { isActive: true, role: "user" } },
+  { upsert: true }
+)
+
+=======================================
+
+=======================================
+*** Update Multiple Document ***
+- - - - - - - - - - - - - - - - - - - - 
+updateMany()
+
+* Syntax *
+db.collection.updateMany(
+  <filter>,
+  <update>,
+  <options>
+)
+
+
+eg.. Deactivate all user who haven't logged in in a year
+db.users.updateMany(
+  { lastLogin: { $lt: new Date(new Date() - 365 * 24 * 60 * 60 * 1000) } },
+  { $set: { isActive: false } }
+)
+
+=======================================
+
+=======================================
+*** Replace A single Document ***
+- - - - - - - - - - - - - - - - - - - - 
+replaceOne()
+
+* Syntax *
+db.collection.replaceOne(
+  <filter>,
+  <replacement>,
+  <options>
+)
+
+// Note : The whole document is replaced
+
+
+eg.. replace user profile entirely
+db.users.replaceOne(
+  { email: "john@example.com" },
+  {
+    email: "john@example.com",
+    name: "John New",
+    roles: ["editor"],
+    isActive: true
+  }
+)
+
+=======================================
+
+
+=======================================
+*** Find and update A single Document ***
+- - - - - - - - - - - - - - - - - - - - 
+findOneAndUpdate()
+
+* Syntax *
+db.collection.findOneAndUpdate(
+  <filter>,
+  <update>,
+  {
+    returnDocument: "before" | "after",  // default: "before"
+    upsert: true/false,
+    sort: {...}
+  }
+)
+
+
+
+
+eg.. Atomically update and return updated document
+db.users.findOneAndUpdate(
+  { email: "alice@example.com" },
+  { $set: { isActive: true } },
+  { returnDocument: "after" }
+)
+
+
+=======================================
+
+
+
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+-->  Update Operators  <--
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+| Operator       | Description              | Example                                    |
+| -------------- | ------------------------ | ------------------------------------------ |
+| `$set`         | Set a field              | `{ $set: { isActive: true } }`             |
+| `$unset`       | Remove a field           | `{ $unset: { address: "" } }`              |
+| `$inc`         | Increment a number       | `{ $inc: { loginCount: 1 } }`              |
+| `$mul`         | Multiply a number        | `{ $mul: { price: 1.1 } }`                 |
+| `$rename`      | Rename a field           | `{ $rename: { oldName: "newName" } }`      |
+| `$currentDate` | Set to current date/time | `{ $currentDate: { lastModified: true } }` |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+--> Array Operators <-- 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+| Operator    | Description                                  | Example                                           |
+| ----------- | -------------------------------------------- | ------------------------------------------------- |
+| `$push`     | Append to array                              | `{ $push: { tags: "mongodb" } }`                  |
+| `$addToSet` | Append only if not already in array          | `{ $addToSet: { roles: "admin" } }`               |
+| `$pull`     | Remove matching element from array           | `{ $pull: { roles: "inactive" } }`                |
+| `$pop`      | Remove first (`-1`) or last (`1`) from array | `{ $pop: { tags: -1 } }`                          |
+| `$each`     | Push multiple elements at once               | `{ $push: { tags: { $each: ["db", "nosql"] } } }` |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+--> Optional Parameter <--
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+| Option                     | Description                            |
+| -------------------------- | -------------------------------------- |
+| `upsert`                   | Insert if no match                     |
+| `returnDocument`           | Return document before or after update |
+| `arrayFilters`             | Target specific elements in array      |
+| `bypassDocumentValidation` | Bypass schema validation rules         |
+| `hint`                     | Force use of specific index            |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 

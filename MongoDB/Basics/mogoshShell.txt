@@ -1,0 +1,43 @@
+----------------------------------------------------------------------------------------------------
+mongosh Shell
+----------------------------------------------------------------------------------------------------
+
+The mongosh shell is the modern, interactive command-line interface (CLI) for MongoDB.
+
+// default Connection String : mongodb://localhost:27017
+
+// PORT : 27017
+
+--------------
+Basic commands
+--------------
+
+* Show Databases *
+show dbs
+
+* Use or Switch to Database *
+use <database>
+
+* Delete Database *
+db.dropDatabase() 
+
+* Show Collection *
+show collections
+
+* Create Collection *
+db.createCollection("<Collection Name>")
+
+* Insert a document *
+db.users.insertOne({ name: "Jeel", age: 18 })
+
+* Find Document *
+db.users.find()  
+
+* Update Document *
+db.users.updateOne({ name: "Jeel" }, { $set: { age: 20 } })
+
+* Delete Document *
+db.users.deleteOne({ name: "Jeel" })
+
+
+use company

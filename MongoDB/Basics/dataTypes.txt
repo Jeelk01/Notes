@@ -1,0 +1,249 @@
+---------------------------------------- Data Types ----------------------------------------
+
+- In MongoDB data is stored in BSON format.
+- Which supports various data types.
+
+----------
+DataTypes
+----------
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Data Type	                            |      Description	                                    |   Example
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+String	                                |      Text data	                                    |   "name": "Alice"
+Number (Int, Double, Long, Decimal)	    |      Integer & floating-point numbers	                |   "age": 25, "price": 99.99
+Boolean	                                |      True/False values	                            |   "isActive": true
+Array	                                |      Stores multiple values in a list	                |   "hobbies": ["reading", "traveling"]
+Object / Embedded Document	            |      Nested document inside another document	        |   "address": { "city": "New York", "zip": "10001" }
+ObjectId                                |      Unique 12-byte identifier for documents	        |   "_id": ObjectId("507f1f77bcf86cd799439011")
+Date	                                |      Stores date and time	                            |   "created_at": ISODate("2024-03-30T10:00:00Z")
+Null	                                |      Represents missing value	                        |   "middle_name": null
+Binary Data	                            |      Stores binary files like images	                |   {"profile_pic": BinData(0, "base64encoded")}
+Regular Expression	                    |      Stores regex patterns for text search	        |   {"name": /Alice/i}
+Timestamp	                            |      Stores timestamps	                            |   Timestamp(1617902400, 1)
+Min/Max Key	                            |      Used for comparing values	                    |   "$minKey": 1
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+* String *
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Used to store text-based values
+Strings in MongoDB are UTF-8 encoded.
+MongoDB is case-sensitive for string comparisons. : to solve this use case-insensitive Reg-Ex.
+MongoDb allows string up to 16MB per Document.
+Large text processing slow down query performance
+for full text search use $text index
+
+
+eg..
+{
+    "name": "Alice",
+    "email": "alice@example.com",
+    "bio": "Loves coding in MongoDB!"
+}
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+* Number *
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+MongoDB supports multiple numerical data types to store integer and floating point values
+
+--------------------------------------------------------------------------------------------------------------
+Type	        |     Description                                         |   Example
+--------------------------------------------------------------------------------------------------------------
+Int32	        |     32-bit integer (-2,147,483,648 to 2,147,483,647)	  |   { "age": 25 }
+Int64	        |     64-bit integer (-9 quintillion to +9 quintillion)	  |   { "views": NumberLong(9007199254740991) }
+Double	        |     64-bit floating-point number	                      |   { "price": 19.99 }
+Decimal128      |     High-precision decimal (for monetary values)	      |   { "salary": NumberDecimal("9999.99") }
+--------------------------------------------------------------------------------------------------------------
+
+**Integer Overflow Issues**
+Int32 (32-bit) has a maximum value of 2,147,483,647.
+If exceeded, MongoDB automatically converts it to Int64 (NumberLong).
+
+**Precision Loss in Floating-Point Numbers**
+The Double type may cause precision loss in calculations.
+Use Decimal128 for exact calculations, especially for financial data.
+
+**Best Practices for Using Numbers in MongoDB**
+✅ Use Int32 for small integers (e.g., stock count).
+✅ Use Int64 (NumberLong) for large whole numbers.
+✅ Use Double for scientific calculations.
+✅ Use Decimal128 for money & precise calculations.
+✅ Always index frequently queried numeric fields.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** Boolean **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Represent either True or False Value
+It is commonly used for flags, status indicators, feature toggles, and logical conditions.
+
+eg...
+{
+    "name": "Alice",
+    "isActive": true,
+    "isAdmin": false,
+    "emailVerified": true
+}
+
+Boolean values are case sensitive in MongoDB
+true (lowercase)    → ✅ Valid
+false (lowercase)   → ✅ Valid
+"true" (string)     → ❌ Invalid
+"false" (string)    → ❌ Invalid
+
+Handling Non-Boolean Values
+MongoDB strictly differentiates between true/false and other types like "true" (string) or 1/0 (numbers).
+Common Mistake: Querying with 1 or "true" won't return Boolean true values.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** Array **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+It allows you to store multiple value in same single field.
+{
+    "name": "John",
+    "hobbies": ["reading", "gaming", "traveling"]
+}
+
+✅ Arrays can contain different data types, including:
+
+Strings: ["apple", "banana"]
+Numbers: [1, 2, 3]
+Booleans: [true, false]
+Objects: [{"type": "car", "brand": "Toyota"}]
+Mixed types: ["text", 42, true]
+
+** Edge case **
+Ordering Matters in Direct Queries
+{ "skills": ["JavaScript", "Python"] } ≠ { "skills": ["Python", "JavaScript"] }
+
+✅ Solution: Use $all Instead
+db.users.find({ "skills": { $all: ["JavaScript", "Python"] } });
+
+
+Array fields should be indexed for faster searching.
+MongoDB automatically indexes each element inside an array.
+
+* Nested Array *
+MongoDB supports arrays within arrays (multi-dimensional arrays).
+Querying nested arrays requires dot notation.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** Object / Embedded Document **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+objects allows you to store structured data inside document.
+Embedded documents allow hierarchical relationships within a single document.
+
+eg..
+{
+    "name": "Alice",
+    "age": 30,
+    "address": {
+        "street": "123 Main St",
+        "city": "New York",
+        "zip": "10001"
+    }
+}
+
+ Best Practices for Using Embedded Documents in MongoDB
+✅ Embed data when related fields are frequently accessed together.
+✅ Use dot notation for querying and updating specific fields.
+✅ Avoid deep nesting beyond 2-3 levels for better performance. ( 100 level of nesting is possible )
+✅ Use indexing on frequently queried embedded fields.
+✅ Consider separate collections if embedded objects grow too large.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** ObjectID **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ObjectID is the default unique identifier for documents in MongoDB. Each document in a collection gets an _id field, and by default, MongoDB assigns it an ObjectID.
+
+eg..
+{ "_id": ObjectId("660a7a3f9d1b2c4f0e8e7cde"), "name": "John Doe" }
+
+ObjectId("660a7a3f9d1b2c4f0e8e7cde") is a unique identifier assigned automatically.
+You can also assign custom values to _id, but it's recommended to use ObjectID for uniqueness.
+
+2. Structure of an ObjectID
+An ObjectID is a 12-byte hexadecimal value. It consists of:
+
+-----------------------------------------------------------------------------
+Bytes	        |    Size	        | Description
+-----------------------------------------------------------------------------
+Timestamp	    |    4 bytes	    | Creation time (seconds since Unix epoch)
+Machine ID	    |    3 bytes	    | Unique identifier for the machine
+Process ID	    |    2 bytes	    | Process ID (ensures uniqueness)
+Counter	        |    3 bytes	    | Random counter (prevents duplication)
+
+660a7a3f9d1b2c4f0e8e7cde
+|----|---|--|---|
+Time Machine Process Counter
+
+we can add manually objectID also but is it is ont unique then that operation is failed.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** Date **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+MongoDB provides a built-in ISODate type to store dates and timestamps.
+The Date type is stored as a 64-bit integer representing the number of milliseconds since the Unix epoch (January 1, 1970).
+
+eg..
+{ "_id": ObjectId("660a7a3f9d1b2c4f0e8e7cde"), "createdAt": ISODate("2025-03-30T12:00:00Z") }
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** Date **
+MongoDB provides a built-in ISODate type to store dates and timestamps.
+The Date type is stored as a 64-bit integer representing the number of milliseconds since the Unix epoch (January 1, 1970).
+ISODate is the MongoDB representation of dates.
+Dates are stored in UTC (Coordinated Universal Time) format.
+
+If you need local time, handle conversion in your application.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** null **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+In MongoDB, null is a special value that represents missing or undefined data.
+It can be used in documents to explicitly indicate the absence of a value or a lack of meaningful data in a field.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** Binary Data **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+MongoDB supports storing binary data using the Binary (BinData) data type
+This allows storing images, videos, encrypted data, or other non-text files directly in a MongoDB document.
+
+{
+    "_id": ObjectId("660a8b2c3f9d1b2c4f0e8e7c"),
+    "fileName": "profile_picture.jpg",
+    "fileData": BinData(0, "aGVsbG8gd29ybGQ=")
+}
+BinData(0, "...") stores binary data.
+The second argument is a Base64-encoded string representation of the binary data.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** RegEx **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+MongoDB provides regular expression (RegEx) support to match string patterns in queries. 
+This is useful for searching, filtering, and validating text data efficiently.
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+** Timestamp **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+MongoDB provides a Timestamp data type (BSON Timestamp), which stores a 64-bit value consisting of:
+Seconds since Unix Epoch (32-bit)
+Incrementing ordinal (32-bit) (for operations within the same second)
+🔹 Timestamps are mainly used for internal MongoDB operations (replication, oplog, etc.), but they can also be used for custom applications.
+
+
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
+_-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-__-_-_-_-_-_-_-_-_
