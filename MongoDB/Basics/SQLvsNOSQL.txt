@@ -1,0 +1,82 @@
+----------------------------------------------------------------------------------------------------
+What is SQL...?
+----------------------------------------------------------------------------------------------------
+Structured Query Language
+Relational Database
+
+Data Stored in tables, 
+Row       --> Records
+Column    --> Fields
+Predefined Structure is required.
+Data is normalized --> Split into multiple tables to reduce redundancy.
+MySQL, PostgreSQL, Oracle, MS SQL
+
+----------------------------------------------------------------------------------------------------
+What is NoSQL...?
+----------------------------------------------------------------------------------------------------
+Not only Structured Query Language
+Non - Relational Database
+
+Not fixed Structure for storing data.
+Data is stored in various format.
+
+Document Stores     - MongoDB      --> JSON like Object
+Key-value Stores    - Redis        --> Simple key value Pair
+Column-family Store - Cassandra    --> Distributed Column based storage
+Graph Database      - Neo4j        --> Nodes and edges for Relationships
+
+MongoDB user Collection
+{
+   "_id": 1,
+   "name": "John",
+   "email": "john@email.com",
+   "age": 25
+}
+----------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Schema Structure
+----------------------------------------------------------------------------------------------------
+SQL : Rigid Schema Structure
+Every table has a predefined structure that must be followed.
+is  we want to change schema ( eg. add a new Column ), we must update all existing records 
+----------------------------------------------------------------------------------------------------
+NoSQL : Flexible Schema Structure
+No fixed structure, each document can have different fields.
+Allows dynamic change without affecting existing data.
+----------------------------------------------------------------------------------------------------
+
+{
+   "_id": 1,
+   "name": "John",
+   "email": "john@email.com"
+}
+
+{
+   "_id": 2,
+   "name": "Alice",
+   "age": 30,
+   "address": {
+      "street": "123 Main St",
+      "city": "New York"
+   }
+}
+
+----------------------------------------------------------------------------------------------------
+Scalability
+----------------------------------------------------------------------------------------------------
+SQL : Vertical Scaling
+Scaling done by upgrading the existing Server --> ( CPU, RAM, SSD )
+Limited by hardware constraint
+----------------------------------------------------------------------------------------------------
+NoSQL : Horizontal Scaling
+Scaling done by adding more servers ( Sharding )
+ideal for distributed system handling Big Data
+----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+Query Language
+----------------------------------------------------------------------------------------------------
+SQL : use SQL to retrieve and  manipulate  data
+----------------------------------------------------------------------------------------------------
+NoSQL : use JSON-like Query Language
+----------------------------------------------------------------------------------------------------

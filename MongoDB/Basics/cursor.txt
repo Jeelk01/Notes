@@ -1,0 +1,76 @@
+** CURSOR **
+
+- when we are using find method to retrieve the all the records (Documents) from a collection it won't return all the documents
+- it return a batch and cursor is pointer to that batch ( set of records )
+- to get next batch we write simply it
+
+- A cursor is a pointer to the result set of a query. When a query is made to a MongoDB collection using find(), MongoDB doesn’t immediately return all matching documents—instead, it returns a cursor to the client.
+- This allows efficient retrieval of documents, especially when the result set is large, because documents can be fetched incrementally, not all at once.
+
+
+** Analogy **
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Imagine you're at a library reading a very long book. Instead of copying the whole book at once, you use a bookmark (cursor) to remember your current place, and you read a few pages at a time. This is how MongoDB lets you iterate through documents using cursors.
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+* Why Are Cursors Important ? *
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- Efficiency: Avoids loading massive datasets all at once.
+- Scalability: Allows MongoDB to scale queries better.
+- Memory management: Enables streaming of data without overloading memory.
+- Flexibility: Supports real-time data fetching (tailable).
+
+
+
+
+1. Creation of cursor
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+const cursor = db.users.find({ age: { $gt: 25 } });
+
+
+2. Iteration Methods
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- cursor.forEach(doc => {...}) – Loops through each document.
+- cursor.next() – Manually fetch the next document.
+- cursor.hasNext() – Checks if more documents exist.
+- cursor.toArray() – Fetches all documents as an array (be cautious with large data sets).
+
+
+3. Batching
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- MongoDB does not return all documents at once.
+- It returns batches (default is 101 documents or 1MB, whichever comes first).
+- You can control batch size using .batchSize(n):
+
+const cursor = db.users.find().batchSize(50);
+
+This helps in memory management and efficiency.
+
+
+4. Closing Cursor
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Cursors are automatically closed when:
+
+- All documents are read.
+- The client connection closes.
+- Timeout occurs (10 minutes by default).
+
+- manual close
+cursor.close();
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+
+
+*** Best Practices ***
+
+- Avoid toArray() for large data sets
+- Always close unused cursors
+- Use batchSize() for performance tuning

@@ -1,0 +1,40 @@
+** Migration Scripts **
+
+What Are Migration Scripts?
+A migration script is a versioned, repeatable piece of code that modifies your database schema or structure — similar to database migrations in SQL systems like Flyway, Liquibase, or Rails ActiveRecord.
+
+In MongoDB, this includes:
+
+- Creating databases
+- Creating collections
+- Defining validation rules (schemas)
+- Creating indexes
+- Seeding data
+- Modifying document structure
+
+
+
+Why Automate Collection Creation ??
+------------------------------------------------------
+❗Problem: MongoDB’s Flexibility = Inconsistency Risk
+------------------------------------------------------
+MongoDB allows you to insert data into any collection, even if it doesn’t exist yet, and it won't validate the structure by default. This can lead to:
+- Different collections across dev/staging/prod
+- Inconsistent or missing validation schemas
+- Missing indexes → performance issues
+- Errors only showing up in production
+
+
+------------------------------------------------------
+🛠️ Solution: Use Migration Scripts
+------------------------------------------------------
+Think of migration scripts like “version control for your database schema”. Just as Git tracks code, migration scripts track intentional structural changes to your MongoDB.
+
+Examples of schema changes you should automate:
+- Creating collections
+- Defining schema validation
+- Adding indexes
+- Renaming collections or fields
+- Migrating or restructuring data
+- Setting up capped collections for logs
+- Seeding initial data

@@ -1,0 +1,104 @@
+----------------------------------------------------------------------------------------------------
+* Delete *
+----------------------------------------------------------------------------------------------------
+
+- to delete the documents
+
+----------------------
+** Basic Operations **
+----------------------
+=======================================
+*** Delete A single Document ***
+- - - - - - - - - - - - - - - - - - - - 
+deleteOne()
+
+- Deletes only the first document that matches the filter criteria.
+
+* Syntax *
+db.collection.deleteOne(filter, options)
+
+* Return *
+{ "acknowledged": true, "deletedCount": 1 }
+
+
+* Use Cases *
+- Soft deletions where only one duplicate needs removal
+- Safe deletions where you expect a single match
+
+eg.. delete a employee with name
+db.employees.deleteOne({ name: "Alice Johnson" })
+
+=======================================
+
+=======================================
+*** Delete A Multiple Documents ***
+- - - - - - - - - - - - - - - - - - - - 
+deleteMany()
+
+- Deletes all documents that match the filter.
+
+* Syntax *
+db.collection.deleteMany(filter, options)
+
+* Return *
+{ "acknowledged": true, "deletedCount": X }
+
+
+* Use Cases *
+- Cleanup inactive or expired users
+- Archiving or deleting test data
+
+
+eg.. delete a employees with status
+db.employees.deleteMany({ isActive: false })
+
+=======================================
+
+=======================================
+*** Delete A Single Document with return ***
+- - - - - - - - - - - - - - - - - - - - 
+findOneAndDelete()
+
+- Deletes one document but returns the deleted document.
+
+* Syntax *
+db.collection.findOneAndDelete(filter, options)
+
+
+* Return *
+{
+  "_id": ObjectId("..."),
+  "name": "Deleted Person",
+  ...
+}
+
+* Use Cases *
+- Delete and log removed data
+- Pop a message from a queue (consume + delete)
+
+
+eg.. delete a employees with code
+db.employees.findOneAndDelete({ empCode: "EMP010" })
+=======================================
+
+--------------------------------------------------------------------------------------------------------------
+== Things to take care ==
+--------------------------------------------------------------------------------------------------------------
+| Thing                                                    | Why                                               |
+| ---------------------------------------------------------| ------------------------------------------------- |
+| No Filter = Delete All                                   | `deleteMany({})` deletes everything               |
+| Always back up before batch delete                       | MongoDB doesn’t support undelete unless backed up |
+| Use `deletedCount` to confirm results                    | Avoid silent failures                             |
+| Prefer `findOneAndDelete` for confirmation               | Especially when debugging or processing           |
+| Use transactions in critical deletions (on replica sets) | Atomic guarantee                                  |
+--------------------------------------------------------------------------------------------------------------
+
+-------------------------------------------------------
+Best Practices
+-------------------------------------------------------
+- Use deleteOne() for predictable deletes
+- Log or archive deleted records, especially in audit-sensitive systems
+- Use compound filters to avoid accidental mass deletions
+- Prefer soft deletes (e.g., isDeleted: true) in user-facing apps
+- Avoid using $where or regex in delete filters unless indexed
+-------------------------------------------------------

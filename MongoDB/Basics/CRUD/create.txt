@@ -1,0 +1,166 @@
+----------------------------------------------------------------------------------------------------
+* CREATE *
+----------------------------------------------------------------------------------------------------
+
+- inserting new documents
+- creating a new Collection
+
+
+----------------------
+** Basic Operations **
+----------------------
+
+
+=======================================
+*** Insert A single Document ***
+- - - - - - - - - - - - - - - - - - - - 
+insertOne(document)
+
+db.<Collection_Name>.insertOne(<document to insert>)
+
+eg..
+db.users.insertOne({ name: "Alice", age: 30 })
+
+=======================================
+=======================================
+*** insert multiple documents at once ***
+- - - - - - - - - - - - - - - - - - - - 
+insertMany([Documents])
+
+db.<collection_Name>.insertMany([document1,document2,...])
+
+eg..
+db.users.insertMany([
+  { name: "Bob", age: 25 },
+  { name: "Charlie", age: 35 }
+])
+
+
+// Options
+
+db.<collection>.insertMany([], { options })
+
+1. ordered - Boolean ( true / false )
+
+db.collection.insertMany([...], {
+  ordered: true   // default, stops on first error
+})
+
+- ordered: true → Insert documents in order; stop on error.
+- ordered: false → Insert all documents even if some fail.
+
+
+=======================================
+=======================================
+*** manually create a collection with options ***
+- - - - - - - - - - - - - - - - - - - - 
+createCollection(name,options)
+
+db.createCollection(<collection_Name>, {options})
+
+Options
+
+| Option             | Type    | Description                                                         |
+| ------------------ | ------- | ------------------------------------------------------------------- |
+| capped             | Boolean | If true, creates a fixed-size collection.                           |
+| size               | Number  | Required if `capped` is true. Specifies size in bytes.              |
+| max                | Number  | Optional. Maximum number of documents.                              |
+| validator          | Object  | Schema validation rules (e.g. JSON Schema).                         |
+| validationLevel    | String  | `"strict"` (default) or `"moderate"`                                |
+| validationAction   | String  | `"error"` (default) or `"warn"`                                     |
+| autoIndexId        | Boolean | Deprecated. Automatically indexed `_id` field (was default `true`). |
+| storageEngine      | Object  | Storage engine options (e.g., WiredTiger config).                   |
+
+eg..
+db.createCollection("products", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "price"],
+      properties: {
+        name: {
+          bsonType: "string",
+          description: "must be a string and is required"
+        },
+        price: {
+          bsonType: "number",
+          description: "must be a number and is required"
+        }
+      }
+    }
+  },
+  validationLevel: "strict",
+  validationAction: "error"
+})
+
+
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+- - - - - - - - - - - - - - - - - - - - 
+=======================================
+
+
+*** Best Practices ***
+=======================================
+use insertMany() over insertOne() for bulk insert
+eg..
+
+// BAD: Can be slow and cause locking issues
+for (let i = 0; i < 100000; i++) {
+  db.logs.insertOne({ num: i })
+}
+
+// GOOD:
+let bulkData = []
+for (let i = 0; i < 100000; i++) {
+  bulkData.push({ num: i })
+}
+db.logs.insertMany(bulkData)
+=======================================
+Avoid creating collections without validation
+
+industry standards : JSON validation
+=======================================
+use Data auditing fields - timestamps
+
+createdAt, updatedAt, createdBy
+=======================================
+Always index commonly queried fields
+_id, email, createdAt
+=======================================
+automate collection Creation in migration scripts
+
+it ensures the consistency across environments 
+=======================================
+=======================================
+=======================================
+=======================================
+=======================================
+=======================================
+=======================================
+=======================================

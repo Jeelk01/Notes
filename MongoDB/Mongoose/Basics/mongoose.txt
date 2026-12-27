@@ -1,0 +1,33 @@
+## Mongoose ##
+
+- Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js.
+
+// Basic Concepts
+
+- ODM - Maps object in programming language to mongoDB documents
+
+- Mongoose - A library that lets you define schemas, models, and interact with MongoDB in a structured, validated, and object-oriented way.
+
+
+-- Why to use Mongoose --
+
+     --> Without Mongoose
+          - no schemas : MongoDB is schema less --> lead to data inconsistency
+          - Manual validation required
+          - required complex queries
+          - difficult to manage data relation ships
+
+     --> With Mongoose
+          - schema validation for collections
+          - Built-in validation, type casting, middleware
+          - Cleaner and more structured code
+
+
+- npm install mongoose
+
+- Working
+
+- Connect to MongoDB via Mongoose.
+- Define Schema -> The blueprint for your data.
+- Create Model -> A constructor compiled from the schema.
+- Perform CRUD ->   Use methods like create(), find(), updateOne() to interact with MongoDB using that model.

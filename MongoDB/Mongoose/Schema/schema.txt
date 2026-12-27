@@ -1,0 +1,67 @@
+** Schema **
+
+--> A Schema in a mongoose is blueprint for the documents in MongoDB collection
+
+- It defines what fields your documents should have
+- Specifies the types of that fields
+- we can include rules, default and validation
+- indexes
+- Middlewares ( pre/post hooks )
+- Relationships
+
+
+-- Basic Syntax --
+const mongoose = require("mongoose)
+const exampleSchema = new mongoose.Schema({}, options)
+
+const { Schema } = require("mongoose)
+const exampleSchema = new Schema({}, options)
+
+// We need to pass an object to create schema that contains all fields and related properties
+// options is optional argument that is passed to Schema
+
+== -- == -- == -- == -- == -- == -- == -- == == -- == -- == -- == -- == -- == -- == -- == 
+** Options ** 
+== -- == -- == -- == -- == -- == -- == -- == == -- == -- == -- == -- == -- == -- == -- == 
+--> timeStamps : Boolean
+- default false
+- if true then automatically adds createdAt and updatedAt fields in Document
+
+--> versionKey
+- default _v
+- Track doc version
+
+--> strict : Boolean
+- default true
+- Determines if values not in the schema should be ignored 
+
+--> collection
+- name value for collection
+- if not explicitly provided then collection will be created same as name of model name
+
+--> autoCreate: Boolean
+- default: true
+- if collection is not exists then it creates new deleteOne
+
+--> autoIndex: Boolean
+- default: true
+- Controls whether Mongoose automatically creates indexes defined in the schema.
+
+--> strictQuery; Boolean
+- default: false
+- Controls whether query filters must conform to schema.
+
+--> capped: ObjectId
+- Creates a capped collection: fixed size and/or number of docs.
+- eg... capped: { size: 1024, max: 1000 }
+
+== -- == -- == -- == -- == -- == -- == -- == == -- == -- == -- == -- == -- == -- == -- == 
+** Ids ** 
+== -- == -- == -- == -- == -- == -- == -- == == -- == -- == -- == -- == -- == -- == -- == 
+- By default, Mongoose adds an _id property to your schemas.
+
+
+eg..
+const Model = mongoose.model('Test', schema);
+const doc = new Model();
+doc._id instanceof mongoose.Types.ObjectId; // true
